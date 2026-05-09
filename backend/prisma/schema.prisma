@@ -1,0 +1,82 @@
+// backend/prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // 用SQLite，不用装数据库，本地直接跑
+  url      = env("DATABASE_URL") // 环境变量，连接数据库
+}
+
+// 技能分类枚举，和前端的TS枚举一一对应！
+enum SkillCategory {
+  frontend
+  backend
+  tools
+  languages
+}
+
+// 1. 个人信息表
+model Profile {
+  id        Int      @id @default(autoincrement())
+  name      String
+  title     String
+  avatar    String?
+  bio       String
+  email     String
+  github    String?
+  linkedin  String?
+  website   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 2. 技能表
+model Skill {
+  id        Int            @id @default(autoincrement())
+  name      String
+  level     Int
+  category  SkillCategory
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+// 3. 项目表
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  image       String?
+  tags        String[] // 字符串数组，Prisma直接支持
+  demoUrl     String?
+  githubUrl   String?
+  featured    Boolean  @default(false)
+  date        DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 4. 工作经历表
+model Experience {
+  id          Int      @id @default(autoincrement())
+  company     String
+  position    String
+  logo        String?
+  startDate   DateTime
+  endDate     DateTime? // 可选的结束日期！
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 5. 联系消息表
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
